@@ -42,6 +42,18 @@ gsm analyze
 gsm sync
 ```
 
+## Self-Service Classification (CSV Import)
+
+Import your own classifications from a CSV file without using AI:
+
+```bash
+# CSV format: repo,category (see examples/classifications.csv)
+gsm import-csv examples/classifications.csv
+
+# Dry run to preview changes
+gsm import-csv my-classifications.csv --dry-run
+```
+
 ## Commands
 
 | Command | Description |
@@ -53,6 +65,8 @@ gsm sync
 | `gsm lists show` | Show local categories |
 | `gsm lists add <name>` | Create a new category |
 | `gsm classify [repo]` | Manually classify a repository |
+| `gsm bulk-classify [filter]` | Bulk classify matching repositories |
+| `gsm import-csv <file>` | Import classifications from CSV |
 | `gsm sync` | Push categories to GitHub Lists |
 | `gsm config show` | View current configuration |
 
