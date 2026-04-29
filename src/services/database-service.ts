@@ -194,6 +194,10 @@ export class DatabaseService {
 
   // Classification operations
   saveClassification(repoId: number, categoryId: number | null, confidence: number, reason?: string | null, manualOverride = false): void {
+    if (categoryId === null) {
+      this.clearClassifications(repoId);
+      return;
+    }
     this.db.prepare(`
       INSERT INTO classifications (repo_id, category_id, confidence, ai_reason, manual_override)
       VALUES (?, ?, ?, ?, ?)
@@ -203,6 +207,10 @@ export class DatabaseService {
         manual_override = excluded.manual_override,
         updated_at = datetime('now')
     `).run(repoId, categoryId, confidence, reason || null, manualOverride ? 1 : 0);
+  }
+
+  clearClassifications(repoId: number): void {
+    this.db.prepare('DELETE FROM classifications WHERE repo_id = ?').run(repoId);
   }
 
   getClassifications(repoId?: number): Classification[] {
