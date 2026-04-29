@@ -1,0 +1,37 @@
+{
+  "name": "github-stars-manager",
+  "version": "1.0.0",
+  "description": "AI-powered GitHub stars classification and management CLI",
+  "main": "dist/index.js",
+  "bin": {
+    "gsm": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["github", "stars", "cli", "ai", "classification"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/inquirer": "^9.0.9",
+    "better-sqlite3": "^12.9.0",
+    "chalk": "^4.1.2",
+    "commander": "^14.0.3",
+    "dotenv": "^17.4.2",
+    "inquirer": "^13.4.2",
+    "octokit": "^5.0.5",
+    "ora": "^9.4.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0"
+  }
+}
