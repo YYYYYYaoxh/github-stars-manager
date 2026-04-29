@@ -1,0 +1,7 @@
+repo,category,description
+facebook/react,Frontend,UI library
+microsoft/vscode,Tools,Code editor
+torvalds/linux,Backend,OS kernel
+openai/openai-python,AI/ML,OpenAI SDK
+kubernetes/kubernetes,DevOps,Container orchestration
+nodejs/node,Backend,JavaScript runtime

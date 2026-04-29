@@ -11,6 +11,7 @@ import { analyzeRepos } from './commands/analyze';
 import { listCategories, addCategory, removeCategory } from './commands/lists';
 import { classifyRepo, bulkClassify } from './commands/classify';
 import { syncToGitHub } from './commands/sync';
+import { importCsv } from './commands/import-csv';
 import { configService } from './services/config-service';
 import chalk from 'chalk';
 
@@ -116,6 +117,15 @@ program
   .option('--dry-run', 'Show what would be synced without making changes')
   .action(async (options: { dryRun?: boolean }) => {
     await syncToGitHub({ dryRun: options.dryRun });
+  });
+
+// Import CSV command
+program
+  .command('import-csv <file>')
+  .description('Import classifications from CSV file (columns: repo, category)')
+  .option('--dry-run', 'Show what would be imported without making changes')
+  .action(async (file: string, options: { dryRun?: boolean }) => {
+    await importCsv(file, { dryRun: options.dryRun });
   });
 
 // Config commands
