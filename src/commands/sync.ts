@@ -45,12 +45,12 @@ async function fetchGitHubLists(token: string): Promise<Array<{ id: string; name
 async function createGitHubList(token: string, name: string): Promise<string> {
   const data = await gql(token, `
     mutation($name: String!) {
-      createList(input: { name: $name }) {
+      createUserList(input: { name: $name }) {
         list { id name }
       }
     }
   `, { name });
-  const mutation = data.createList as any;
+  const mutation = data.createUserList as any;
   return mutation.list.id as string;
 }
 

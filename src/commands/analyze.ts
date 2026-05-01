@@ -24,9 +24,17 @@ export async function analyzeRepos(options: { interactive?: boolean; batchSize?:
     console.log(chalk.red('OpenAI API key not configured. Run: gsm config set openaiApiKey <key>'));
     process.exit(1);
   }
+  if (config.aiProvider === 'minimax' && !config.minimaxApiKey) {
+    console.log(chalk.red('MiniMax API key not configured. Run: gsm config set minimaxApiKey <key>'));
+    process.exit(1);
+  }
+
+  const apiKey = config.aiProvider === 'minimax'
+    ? (config.minimaxApiKey || undefined)
+    : (config.openaiApiKey || undefined);
 
   const provider = createProvider(config.aiProvider, {
-    apiKey: config.openaiApiKey || undefined,
+    apiKey,
     baseUrl: config.openaiBaseUrl || config.ollamaBaseUrl,
     model: config.aiModel
   });

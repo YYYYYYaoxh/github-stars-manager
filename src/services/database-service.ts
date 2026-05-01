@@ -213,6 +213,10 @@ export class DatabaseService {
     this.db.prepare('DELETE FROM classifications WHERE repo_id = ?').run(repoId);
   }
 
+  clearAllClassifications(): void {
+    this.db.prepare('DELETE FROM classifications').run();
+  }
+
   getClassifications(repoId?: number): Classification[] {
     if (repoId) {
       return this.db.prepare('SELECT * FROM classifications WHERE repo_id = ?').all(repoId) as Classification[];

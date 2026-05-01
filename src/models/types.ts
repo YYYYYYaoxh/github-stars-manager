@@ -56,11 +56,12 @@ export interface GitHubList {
 
 export interface AppConfig {
   githubToken: string | null;
-  aiProvider: 'openai' | 'ollama';
+  aiProvider: 'openai' | 'ollama' | 'minimax';
   aiModel: string;
   openaiApiKey: string | null;
   openaiBaseUrl: string | null;
   ollamaBaseUrl: string;
+  minimaxApiKey: string | null;
   defaultCategories: string[];
 }
 

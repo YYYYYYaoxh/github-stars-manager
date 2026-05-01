@@ -49,7 +49,9 @@ export class OpenAIProvider implements AIProvider {
   }
 
   private parseResponse(content: string): { categories: string[]; confidence: number; reason: string } {
-    const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    const cleaned = content
+      .replace(/<think>[\s\S]*?<\/think>/g, '')
+      .replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     const parsed = JSON.parse(cleaned);
     return {
       categories: Array.isArray(parsed.categories) ? parsed.categories : [parsed.category || 'Other'],
@@ -83,7 +85,9 @@ export class OpenAIProvider implements AIProvider {
       { role: 'user', content: prompt }
     ]);
 
-    const cleaned = content.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    const cleaned = content
+      .replace(/<think>[\s\S]*?<\/think>/g, '')
+      .replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     const parsed = JSON.parse(cleaned) as Array<{ index: number; categories: string[]; confidence: number; reason: string }>;
 
     return parsed.map(item => ({

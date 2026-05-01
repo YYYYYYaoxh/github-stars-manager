@@ -18,10 +18,21 @@ export interface AIProvider {
   classifyBatch(repos: Repository[], categories: string[]): Promise<ClassificationResult[]>;
 }
 
+const MINIMAX_BASE_URL = 'https://api.minimaxi.com/v1';
+const MINIMAX_DEFAULT_MODEL = 'MiniMax-M2.7';
+
 export function createProvider(
-  provider: 'openai' | 'ollama',
+  provider: 'openai' | 'ollama' | 'minimax',
   config: { apiKey?: string; baseUrl?: string; model: string }
 ): AIProvider {
+  if (provider === 'minimax') {
+    const { OpenAIProvider } = require('./openai-provider');
+    return new OpenAIProvider(
+      config.apiKey!,
+      MINIMAX_BASE_URL,
+      config.model || MINIMAX_DEFAULT_MODEL
+    );
+  }
   if (provider === 'openai') {
     const { OpenAIProvider } = require('./openai-provider');
     return new OpenAIProvider(config.apiKey!, config.baseUrl, config.model);

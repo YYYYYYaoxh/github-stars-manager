@@ -17,6 +17,7 @@ const DEFAULT_CONFIG: AppConfig = {
   openaiApiKey: null,
   openaiBaseUrl: null,
   ollamaBaseUrl: 'http://localhost:11434',
+  minimaxApiKey: null,
   defaultCategories: [
     'Frontend',
     'Backend',

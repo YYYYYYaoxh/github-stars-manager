@@ -143,6 +143,7 @@ configCmd
     console.log(`  AI Model: ${config.aiModel}`);
     console.log(`  GitHub Token: ${config.githubToken ? chalk.green('set') : chalk.red('not set')}`);
     console.log(`  OpenAI Key: ${config.openaiApiKey ? chalk.green('set') : chalk.gray('not set')}`);
+    console.log(`  MiniMax Key: ${config.minimaxApiKey ? chalk.green('set') : chalk.gray('not set')}`);
     console.log(`  Ollama URL: ${config.ollamaBaseUrl}`);
     console.log(`  Config Dir: ${configService.getConfigDir()}`);
   });
@@ -153,7 +154,7 @@ configCmd
   .action((key: string, value: string) => {
     const allowedKeys = [
       'aiProvider', 'aiModel', 'openaiApiKey',
-      'openaiBaseUrl', 'ollamaBaseUrl'
+      'openaiBaseUrl', 'ollamaBaseUrl', 'minimaxApiKey'
     ];
     if (!allowedKeys.includes(key)) {
       console.log(chalk.red(`Unknown key: ${key}`));
