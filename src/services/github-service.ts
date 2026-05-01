@@ -16,7 +16,13 @@ export class GitHubService {
   private async init(): Promise<void> {
     if (!this.octokit) {
       const { Octokit } = await import('octokit');
-      this.octokit = new Octokit({ auth: this.token });
+      this.octokit = new Octokit({
+        auth: this.token,
+        headers: {
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        }
+      });
     }
   }
 
@@ -36,14 +42,14 @@ export class GitHubService {
     while (true) {
       const { data } = username
         ? await this.octokit.rest.activity.listReposStarredByUser({
-            username,
-            per_page: perPage,
-            page
-          })
+          username,
+          per_page: perPage,
+          page
+        })
         : await this.octokit.rest.activity.listReposStarredByAuthenticatedUser({
-            per_page: perPage,
-            page
-          });
+          per_page: perPage,
+          page
+        });
 
       if (!data.length) break;
 
